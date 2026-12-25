@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddharth Traders | Confectionery Item</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --choco: #2c1810;
+      --choco-soft: #4a2c20;
+      --gold: #c9963b;
+      --gold-light: #f6e7cb;
+      --cream: #faf6f0;
+      --card: #ffffff;
+      --text: #231815;
+      --muted: #6f5b52;
+      --wa: #1faa59;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      padding-bottom: 110px;
+    }
+
+    /* Premium Hero Header */
+    header {
+      background: linear-gradient(145deg, var(--choco) 0%, #3d2217 65%, #563222 100%);
+      color: #fff;
+      padding: 20px 16px 18px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 12px 28px rgba(44, 24, 16, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    .brand-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .shop-name {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: 0.3px;
+      color: #fff9f0;
+    }
+    .shop-tagline {
+      font-size: 13px;
+      color: var(--gold-light);
+      margin: 5px 0 0;
+      font-weight: 500;
+    }
+    .call-btn {
+      background: rgba(201, 150, 59, 0.2);
+      border: 1px solid rgba(246, 231, 203, 0.45);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #f3e4d2;
+    }
+    .badge {
+      background: var(--gold);
+      color: var(--choco);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      margin-top: 14px;
+      position: relative;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border: none;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.65;
+    }
+
+    /* Sticky Category Pills */
+    .cat-bar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px 8px;
+      border-bottom: 1px solid rgba(44, 24, 16, 0.06);
+    }
+    .cat-scroll {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      border: 1px solid #e2d4c5;
+      background: #fff;
+      color: var(--choco-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-pill.active {
+      background: var(--choco);
+      color: #fff;
+      border-color: var(--choco);
+      box-shadow: 0 4px 10px rgba(44, 24, 16, 0.18);
+    }
+
+    /* Main Content */
+    main { padding: 14px 16px; }
+    .info-strip {
+      background: #fff;
+      border: 1px solid #eadbcc;
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .info-strip strong { color: var(--choco); }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    /* Product Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 10px;
+      border: 1px solid #f0e6da;
+      box-shadow: 0 6px 18px rgba(44, 24, 16, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:active { transform: scale(0.98); }
+    .img-box {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #f3ece4;
+      aspect-ratio: 4 / 3;
+    }
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cat-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(44, 24, 16, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 10px 2px 4px;
+      line-height: 1.3;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 0 2px 10px;
+    }
+    .price {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--choco);
+    }
+    .unit {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: 1.5px solid var(--choco);
+      background: #fff9f2;
+      color: var(--choco);
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .add-btn:hover {
+      background: var(--choco);
+      color: #fff;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--choco);
+      color: #fff;
+      border-radius: 11px;
+      overflow: hidden;
+      height: 36px;
+    }
+    .qty-box button {
+      background: transparent;
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 100%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-box span {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* Customer Details Card */
+    .customer-card {
+      background: #fff;
+      border: 1px solid #eadbcc;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 20px;
+      box-shadow: 0 6px 18px rgba(44, 24, 16, 0.04);
+      display: grid;
+      gap: 10px;
+    }
+    .customer-card h3 {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--choco);
+    }
+    .customer-card input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #dfd2c4;
+      border-radius: 11px;
+      font-size: 13.5px;
+      background: #fdfbf8;
+      outline: none;
+    }
+    .customer-card input:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+      line-height: 1.65;
+    }
+
+    /* Floating Glass Cart Bar */
+    .cart-shell {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 30;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .cart-bar {
+      background: rgba(44, 24, 16, 0.94);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(25, 12, 8, 0.35);
+      border: 1px solid rgba(246, 231, 203, 0.18);
+    }
+    .cart-count { font-size: 11.5px; color: var(--gold-light); font-weight: 600; }
+    .cart-total { font-size: 17px; font-weight: 700; color: #fff; margin-top: 1px; }
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(31, 170, 89, 0.35);
+    }
+    .wa-btn:disabled {
+      background: #6b5f59;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--choco);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div id="toast">आइटम कार्ट में जुड़ गया ✓</div>
+
+  <header>
+    <div class="wrap">
+      <div class="brand-row">
+        <div>
+          <h1 class="shop-name">Siddharth Traders</h1>
+          <p class="shop-tagline">Confectionery Item • होलसेल व रिटेल</p>
+        </div>
+        <a class="call-btn" href="tel:7737761859">📞 7737761859</a>
+      </div>
+      <div class="meta-line">
+        <span class="badge">Open</span>
+        <span>📍 Main Market, Sojat Road</span>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="चॉकलेट, बिस्किट, नमकीन खोजें..." />
+      </div>
+    </div>
+  </header>
+
+  <div class="cat-bar">
+    <div class="cat-scroll" id="catBar">
+      <button class="cat-pill active" data-cat="All">सभी आइटम</button>
+      <button class="cat-pill" data-cat="Chocolates">चॉकलेट</button>
+      <button class="cat-pill" data-cat="Biscuits">बिस्किट</button>
+      <button class="cat-pill" data-cat="Toffees">टॉफी & कैंडी</button>
+      <button class="cat-pill" data-cat="Snacks">स्नैक्स & वेफर्स</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="info-strip">
+      <strong>ऑर्डर कैसे करें:</strong> सामान चुनें → मात्रा सेट करें → नीचे <strong>WhatsApp पर ऑर्डर करें</strong> दबाकर सीधा <strong>Siddharth Traders</strong> को भेजें।
+    </div>
+
+    <div id="status" class="status">प्रोडक्ट्स लोड हो रहे हैं...</div>
+    <div id="catalog" class="grid"></div>
+
+    <div class="customer-card">
+      <h3>आपका विवरण (वैकल्पिक — ऑर्डर मैसेज में जुड़ेगा)</h3>
+      <input type="text" id="custName" placeholder="आपका नाम" />
+      <input type="text" id="custAddress" placeholder="डिलीवरी पता / मोहल्ला" />
+    </div>
+
+    <footer>
+      <strong>Siddharth Traders (Confectionery Item)</strong><br />
+      Main Market, Sojat Road • संपर्क: 7737761859
+    </footer>
+  </main>
+
+  <div class="cart-shell">
+    <div class="cart-bar">
+      <div>
+        <div class="cart-count" id="cartCount">0 आइटम चुने गए</div>
+        <div class="cart-total" id="cartTotal">₹0</div>
+      </div>
+      <button id="orderBtn" class="wa-btn" disabled>WhatsApp पर ऑर्डर करें →</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== Siddharth Traders Handover Config ======
+    const SHOP_NAME = "Siddharth Traders";
+    const WHATSAPP_NUMBER = "917737761859";
+    const CSV_URL ="https://docs.google.com/spreadsheets/d/1gHLtURNiizaymWH1m9w1b8FDSIBCrWXA0zijeVCB4Po/export?format=csv&gid=0";
+ 
+ //Owner published Google Sheet
+
+    const DEMO_PRODUCTS = [
+      { id: "1", name: "रॉयल चॉकलेट फैमिली पैक", category: "Chocolates", price: 180, unit: "pack", image: "https://via.placeholder.com/400x300/3d2217/f6e7cb?text=Chocolate+Pack", available: "yes" },
+      { id: "2", name: "क्रीम बिस्किट डीलक्स बॉक्स", category: "Biscuits", price: 120, unit: "box", image: "https://via.placeholder.com/400x300/5c3a21/fff8ee?text=Biscuit+Box", available: "yes" },
+      { id: "3", name: "प्रीमियम मिक्स टॉफी जार", category: "Toffees", price: 150, unit: "jar", image: "https://via.placeholder.com/400x300/7c4d2b/f6e7cb?text=Toffee+Jar", available: "yes" },
+      { id: "4", name: "क्रिस्पी वेफर्स कॉम्बो पैक", category: "Snacks", price: 100, unit: "pack", image: "https://via.placeholder.com/400x300/4a2c20/fff8ee?text=Snacks+Combo", available: "yes" }
+    ];
+
+    let products = [];
+    let cart = {};
+    let activeCat = "All";
+    let toastTimer;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1300);
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim().toLowerCase());
+      return lines.slice(1).map((line, idx) => {
+        const cols = line.split(",").map(c => c.replace(/^"|"$/g, "").trim());
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = cols[i] || "");
+        return {
+          id: obj.id || String(idx + 1),
+          name: obj.name || "प्रोडक्ट",
+          category: obj.category || "Chocolates",
+          price: Number(obj.price) || 0,
+          unit: obj.unit || "pc",
+          image: obj.image || "https://via.placeholder.com/400x300/3d2217/f6e7cb?text=No+Image",
+          available: (obj.available || "yes").toLowerCase()
+        };
+      }).filter(p => p.available !== "no");
+    }
+
+    async function loadProducts() {
+      const status = document.getElementById("status");
+      if (!CSV_URL) {
+        products = DEMO_PRODUCTS;
+        status.textContent = "अभी Demo Products दिख रहे हैं — Google Sheet लिंक जुड़ते ही असली प्रोडक्ट्स दिखेंगे।";
+        renderCatalog(products);
+        return;
+      }
+      try {
+        const res = await fetch(CSV_URL);
+        products = parseCSV(await res.text());
+        status.textContent = `${products.length} ताज़ा प्रोडक्ट्स उपलब्ध`;
+        renderCatalog(products);
+      } catch (e) {
+        products = DEMO_PRODUCTS;
+        status.textContent = "Sheet लोड नहीं हो सकी, Demo Products दिखाए जा रहे हैं।";
+        renderCatalog(products);
+      }
+    }
+
+    function renderCatalog(list) {
+      const catalog = document.getElementById("catalog");
+      if (!list.length) {
+        catalog.innerHTML = "<p style='color:#6f5b52;font-size:13.5px;'>इस कैटेगरी या खोज में कोई प्रोडक्ट नहीं मिला।</p>";
+        return;
+      }
+      catalog.innerHTML = list.map(p => {
+        const qty = cart[p.id] || 0;
+        const actionHTML = qty === 0
+          ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">+ जोड़ें</button>`
+          : `<div class="qty-box">
+               <button onclick="changeQty('${p.id}', -1)">−</button>
+               <span>${qty}</span>
+               <button onclick="changeQty('${p.id}', 1)">+</button>
+             </div>`;
+        return `
+          <div class="card">
+            <div>
+              <div class="img-box">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" />
+                <span class="cat-tag">${p.category}</span>
+              </div>
+              <div class="name">${p.name}</div>
+              <div class="price-row">
+                <span class="price">₹${p.price}</span>
+                <span class="unit">/ ${p.unit}</span>
+              </div>
+            </div>
+            ${actionHTML}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.changeQty = function(id, delta) {
+      const prev = cart[id] || 0;
+      const next = prev + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      if (delta > 0) showToast("आइटम कार्ट में जुड़ गया ✓");
+      updateCartBar();
+      applyFilters();
+    };
+
+    function updateCartBar() {
+      let count = 0;
+      let total = 0;
+      products.forEach(p => {
+        if (cart[p.id]) {
+          count += cart[p.id];
+          total += cart[p.id] * p.price;
+        }
+      });
+      document.getElementById("cartCount").textContent = `${count} आइटम चुने गए`;
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+      document.getElementById("orderBtn").disabled = count === 0;
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCat === "All" || p.category.toLowerCase() === activeCat.toLowerCase();
+        const matchText = p.name.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      renderCatalog(filtered);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    document.getElementById("orderBtn").addEventListener("click", () => {
+      const custName = document.getElementById("custName").value.trim();
+      const custAddr = document.getElementById("custAddress").value.trim();
+      let lines = [
+        `नमस्ते *${SHOP_NAME}*,`,
+        "मुझे यह ऑर्डर करना है:\n"
+      ];
+      let total = 0;
+      products.forEach(p => {
+        if (cart[p.id]) {
+          const sub = cart[p.id] * p.price;
+          total += sub;
+          lines.push(`• ${p.name} — ${cart[p.id]} ${p.unit} = ₹${sub}`);
+        }
+      });
+      lines.push(`\n*कुल अनुमानित राशि: ₹${total}*`);
+      if (custName) lines.push(`नाम: ${custName}`);
+      if (custAddr) lines.push(`पता: ${custAddr}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    });
+
+    loadProducts();
+  </script>
+</body>
+</html>
+
+  
